@@ -793,7 +793,7 @@ test('copies a report of the whole session', async ({ page, context }) => {
   const report = await clipboard();
   expect(report).toContain('## Issues (1)');
   expect(report).toContain('`STRICT_READ_UNTRACKED`');
-  expect(report).toContain('## Recent actions, newest first');
+  expect(report).toContain('## Recent events, newest first');
   expect(report).toContain('click on button#increment-count');
   expect(report).not.toContain('## Errors');
 });

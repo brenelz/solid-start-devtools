@@ -45,7 +45,7 @@ import './styles.css';
 
 const FILTERS: { value: ActivityFilter; label: string }[] = [
   { value: 'all', label: 'All' },
-  { value: 'actions', label: 'Actions' },
+  { value: 'actions', label: 'Events' },
   { value: 'server', label: 'Server' },
   { value: 'async', label: 'Async' },
 ];

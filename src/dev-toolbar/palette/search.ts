@@ -7,7 +7,7 @@ export type PaletteTarget =
 
 export interface PaletteItem {
   /** The group heading the item is listed under. */
-  group: 'Components' | 'Signals' | 'Memos' | 'Actions' | 'Server functions';
+  group: 'Components' | 'Signals' | 'Memos' | 'Events' | 'Server functions';
   label: string;
   /** Muted text on the right: a value, an owner, a time. */
   detail: string;
@@ -26,7 +26,7 @@ export const GROUP_ORDER: PaletteItem['group'][] = [
   'Components',
   'Memos',
   'Signals',
-  'Actions',
+  'Events',
   'Server functions',
 ];
 

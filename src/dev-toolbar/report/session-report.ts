@@ -105,7 +105,7 @@ export function sessionReport(input: SessionReportInput): string {
     !flagged.length &&
     !failed.length;
   if (empty) {
-    out.push('', 'Nothing to report: no errors, issues, actions, async concerns or failed calls.');
+    out.push('', 'Nothing to report: no errors, issues, events, async concerns or failed calls.');
     return out.join('\n');
   }
 
@@ -133,7 +133,7 @@ export function sessionReport(input: SessionReportInput): string {
   }
 
   if (actions.length) {
-    out.push('', '## Recent actions, newest first', '');
+    out.push('', '## Recent events, newest first', '');
     for (const entry of actions.slice(0, SESSION_ACTIONS)) out.push(actionLine(entry));
   }
 

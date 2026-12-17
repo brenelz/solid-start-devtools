@@ -121,7 +121,7 @@ export function Scrub(props: ScrubProps): JSX.Element {
   return (
     <div data-solid-activity-scrub>
       <div data-solid-activity-lane="actions">
-        <label>Actions</label>
+        <label>Events</label>
         <Ticks ticks={props.lanes.actions} selected={props.selected} />
       </div>
       <div data-solid-activity-lane="server">

@@ -32,7 +32,7 @@ describe('searchPalette', () => {
 
   it('lists groups in a fixed order and caps each group', () => {
     const items = [
-      item('refund', 'Actions'),
+      item('refund', 'Events'),
       item('revenue', 'Memos'),
       item('r1', 'Signals'),
       item('r2', 'Signals'),
@@ -43,7 +43,7 @@ describe('searchPalette', () => {
       'Memos',
       'Signals',
       'Signals',
-      'Actions',
+      'Events',
     ]);
   });
 

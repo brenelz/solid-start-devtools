@@ -6,7 +6,7 @@ Development error and server-function tooling for Solid Start mode.
 
 - Runtime error inspection with source-mapped stack frames.
 - The issues the runtime reports, such as a signal read outside a tracking scope.
-- A timeline of what each action re-ran, and why.
+- A timeline of what each event re-ran, and why.
 - What the app is loading now, and how its async loads, waits and fallbacks went.
 - Server-function request and response inspection.
 - A reactivity graph of the live signals, memos and effects in the app.
@@ -24,11 +24,11 @@ error opens it on the Health view.
 The dock has three views, picked in the header:
 
 - **Health**: thrown errors and the issues the runtime reports, in one list.
-- **Activity**: one stream of actions, server-function calls, async loads and errors, with
+- **Activity**: one stream of events, server-function calls, async loads and errors, with
   a strip of lanes over time.
 - **Structure**: the ownership tree, or the reactivity graph.
 
-Press ⌘K (Ctrl+K) while the dock is open to find a component, signal, memo, action or
+Press ⌘K (Ctrl+K) while the dock is open to find a component, signal, memo, event or
 server function by name.
 
 The header and the pull tab show the `solid-js` version the app runs.
@@ -57,7 +57,7 @@ noticed on the clipboard, for when it is not clear which panel holds the problem
 
 - The three newest errors in full, with their mapped stacks and source.
 - Every issue, with its count and owner.
-- The five newest timeline actions, with their writes, re-runs and calls.
+- The five newest timeline events, with their writes, re-runs and calls.
 - The async records that were flagged, such as a wait with no pending state.
 - The server calls that failed.
 
@@ -94,7 +94,7 @@ are there when you open it. Issues need a development build of `solid-js`.
 
 ## Timeline
 
-The timeline lists what each user action made the app do. A click, a key press or an
+The **Events** lane shows what triggered an update. A click, a key press or an
 input is one row, with the signals it wrote and every memo and effect that re-ran because
 of it. An update from outside a handler, such as a timer or a promise, is a row of its own.
 
@@ -105,15 +105,15 @@ of it. An update from outside a handler, such as a timer or a promise, is a row 
   those, down to the write that started them.
 - A re-run marked **no change** produced the same value as before, so its work was wasted.
 - The eye opens the memo or effect in the reactivity graph.
-- Server-function calls the action made are listed with their status and time. Click one
+- Server-function calls triggered by the event are listed with their status and time. Click one
   to open it in the server-function panel. A click that only calls the server still gets a
   row.
-- Updates no action caused whose writes all went to unnamed signals are hidden, since most
+- Updates outside event handlers that write only to unnamed signals are hidden, since most
   come from Solid's own state, such as a `<Show>` condition. The button above the list shows
   how many there are and brings them back.
 
 The panel turns on the attribution engine of `solid-js` (`solid-js/attribution`) when the
-toolbar mounts, so the first action is recorded even with the dock closed. Clicks in the
+toolbar mounts, so the first event is recorded even with the dock closed. Clicks in the
 toolbar itself change nothing in the app, so they are left out. The timeline needs a
 development build of `solid-js`.
 
@@ -132,7 +132,7 @@ The async panel shows what the app waits on.
 - **Chains** are loads that ran one after another, each starting only when the one before
   it landed, which could often run at the same time.
 
-Select a record for its details, the action that started it, and links to the reactivity
+Select a record for its details, the event that started it, and links to the reactivity
 graph and the ownership tree. Records come from the attribution engine of `solid-js`, so a
 record shows up once it has finished. The panel needs a development build of `solid-js`.
 

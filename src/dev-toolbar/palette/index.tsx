@@ -60,10 +60,10 @@ function collectItems(props: CommandPaletteProps): PaletteItem[] {
     });
   }
 
-  // Actions, newest first as the timeline holds them.
+  // Events, newest first as the timeline holds them.
   for (const entry of props.entries) {
     items.push({
-      group: 'Actions',
+      group: 'Events',
       label: entry.label,
       detail: ago(entry.at),
       target: { kind: 'action', origin: entry.origin, id: entry.id },
@@ -114,11 +114,11 @@ const KIND_CHIPS: Record<PaletteTarget['kind'], { text: string; kind: string }> 
   component: { text: '<>', kind: 'component' },
   memo: { text: 'memo', kind: 'memo' },
   signal: { text: 'signal', kind: 'signal' },
-  action: { text: 'A', kind: 'action' },
+  action: { text: 'E', kind: 'action' },
   call: { text: 'ƒ', kind: 'call' },
 };
 
-/** ⌘K: jump to a component, signal, memo, action or server function by name. */
+/** ⌘K: jump to a component, signal, memo, event or server function by name. */
 export default function CommandPalette(props: CommandPaletteProps): JSX.Element {
   const [query, setQuery] = createSignal('');
   const [active, setActive] = createSignal(0);

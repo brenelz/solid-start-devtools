@@ -123,7 +123,7 @@ describe('sessionReport', () => {
       '## Issues (1)\n\n- warn `STRICT_READ_UNTRACKED` in `<App> > <Draft>`: Read outside tracking.',
     );
     expect(report).toContain(
-      '## Recent actions, newest first\n\n- `click on button#inc`, 1 write, 1 re-run',
+      '## Recent events, newest first\n\n- `click on button#inc`, 1 write, 1 re-run',
     );
     expect(report).toContain(
       '## Async concerns (1)\n\n- `fallback at <App> › <Loading>`, 80.0ms: flash',
